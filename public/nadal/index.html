@@ -20,19 +20,11 @@
 <meta property="og:image:height" content="800">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/navidad.css?v=a62daf253a">
-<script src="/assets/js/navidad.js?v=7dc861667a"></script>
+<link rel="stylesheet" href="/assets/css/navidad.css?v=e572e908f5">
+<script src="/assets/js/navidad.js?v=6f376d5b79"></script>
 </head>
 <body>
 <div class="stage">
-  <div class="envelope" aria-hidden="true">
-    <div class="envelope__back"></div>
-    <div class="envelope__inside"><div class="envelope__peek"><img src="/assets/img/navidad/logo-gus-ca.png" alt=""></div></div>
-    <div class="envelope__pocket"></div>
-    <div class="envelope__flap"></div>
-    <div class="envelope__seal"><img src="/assets/img/navidad/huella-crema.svg" alt=""></div>
-  </div>
-
   <main class="card">
     <div class="card__frame"><div class="card__inner">
       <h1><img src="/assets/img/navidad/logo-gus-ca.png" width="700" height="213" alt="Gus, el gos pigall"></h1>
@@ -50,12 +42,21 @@
     </div></div>
   </main>
 
-  <nav aria-label="Altres idiomes">
-    <ul class="langs">
+  <div class="env env-body" aria-hidden="true"><img src="/assets/img/navidad/sobre/cuerpo.png" alt=""></div>
+  <div class="env env-decor" aria-hidden="true"><img src="/assets/img/navidad/sobre/decor-ca.png" alt=""></div>
+  <div class="env env-flap" aria-hidden="true"><img class="f-out" src="/assets/img/navidad/sobre/solapa.png" alt=""><img class="f-in" src="/assets/img/navidad/sobre/solapa-dentro.png" alt=""></div>
+  <div class="env env-seal" aria-hidden="true"><img class="s-l" src="/assets/img/navidad/sobre/lacre.png" alt=""><img class="s-r" src="/assets/img/navidad/sobre/lacre.png" alt=""></div>
+  <div class="env env-paws" aria-hidden="true"><img src="/assets/img/navidad/sobre/huella-naranja.png" alt=""><img src="/assets/img/navidad/sobre/huella-naranja.png" alt=""><img src="/assets/img/navidad/sobre/huella-naranja.png" alt=""><img src="/assets/img/navidad/sobre/huella-naranja.png" alt=""><img src="/assets/img/navidad/sobre/huella-naranja.png" alt=""><img src="/assets/img/navidad/sobre/huella-naranja.png" alt=""></div>
+
+  <div class="after">
+    <button class="replay" type="button">Tornar a obrir</button>
+    <nav aria-label="Altres idiomes">
+      <ul class="langs">
       <li><a href="https://guselperroguia.com/navidad/" hreflang="es" lang="es">Castellano</a></li>
       <li><a href="https://gustheguidedog.com/christmas/" hreflang="en" lang="en">English</a></li>
-    </ul>
-  </nav>
+      </ul>
+    </nav>
+  </div>
 </div>
 </body>
 </html>
