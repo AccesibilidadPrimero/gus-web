@@ -9,7 +9,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     // El Worker decide antes que los archivos en la raíz y en las páginas de idioma
-    "run_worker_first": ["/", "/index.html", "/ca", "/ca/*", "/es", "/es/*", "/en", "/en/*"]
+    "run_worker_first": ["/", "/index.html", "/ca", "/ca/*", "/es", "/es/*", "/en", "/en/*", "/nadal", "/nadal/*", "/navidad", "/navidad/*", "/christmas", "/christmas/*"]
   },
   "observability": { "enabled": true }
 }

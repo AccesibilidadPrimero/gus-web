@@ -36,6 +36,13 @@ function pickLanguage(header) {
 const redirect = (location, status = 301, extra = {}) =>
   new Response(null, { status, headers: { Location: location, ...extra } });
 
+// Tarjeta de Navidad 2026: una ruta por idioma, siempre en el dominio de su idioma
+const CARD_PATHS = { ca: "nadal", es: "navidad", en: "christmas" };
+function cardLang(pathname) {
+  const m = pathname.match(/^\/(nadal|navidad|christmas)(\/|\/index\.html)?$/);
+  return m ? Object.keys(CARD_PATHS).find((l) => CARD_PATHS[l] === m[1]) : null;
+}
+
 // Idioma al que apunta una ruta tipo /ca/ o /ca/index.html
 function langFromPath(pathname) {
   const m = pathname.match(/^\/(ca|es|en)(\/|\/index\.html)?$/);
@@ -64,6 +71,8 @@ export default {
         return env.ASSETS.fetch(new Request(page, request));
       }
       if (pathLang) return redirect(home(pathLang));
+      const cLang = cardLang(url.pathname);
+      if (cLang && cLang !== domainLang) return redirect(`${home(cLang)}${CARD_PATHS[cLang]}/`);
       return env.ASSETS.fetch(request);
     }
 

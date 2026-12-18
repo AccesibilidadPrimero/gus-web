@@ -1,0 +1,68 @@
+/* Tarjeta de Navidad 2026 · Gus, el perro guía */
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/fredoka-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(/assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --nit:#172b46;--crema:#fff8e8;--guia:#2457a7;--taronja:#f28c45;--fons:#e9dfcc;
+  --display:"Fredoka","Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --text:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--fons)}
+body{margin:0;min-height:100vh;font-family:var(--text);color:var(--nit);background:var(--fons);
+  display:flex;flex-direction:column;align-items:center;padding:clamp(16px,4vw,48px) 12px}
+img{display:block;max-width:100%;height:auto}
+
+.stage{position:relative;width:min(600px,100%)}
+
+/* ---------- Tarjeta ---------- */
+.card{background:var(--crema);border-radius:18px;padding:12px;box-shadow:0 10px 32px rgba(60,40,10,.22)}
+.card__frame{border:3px solid var(--taronja);border-radius:12px;padding:5px}
+.card__inner{border:1px solid var(--taronja);border-radius:8px;padding:30px clamp(16px,5vw,40px) 26px;text-align:center}
+.card h1{margin:0 0 22px}
+.card h1 img{width:min(308px,70%);margin:0 auto}
+.card__anim{margin:0 calc(-1 * clamp(0px,2vw,10px)) 30px}
+.card__anim img{width:100%;border-radius:8px;aspect-ratio:4/3;background:#3f7fc4}
+.card__msg{font-size:clamp(18px,2.6vw,20px);line-height:1.6;margin:0 0 16px}
+.card__firma{font-family:var(--display);font-weight:600;font-size:18px;line-height:1.45;margin:0 0 26px}
+.card__date{font-family:var(--display);font-weight:600;font-size:clamp(20px,3vw,22px);letter-spacing:.02em;margin:0 0 12px}
+.card__date span{color:var(--guia)}
+.card__web{font-size:17px;margin:0}
+a{color:var(--guia);text-decoration:underline;text-underline-offset:.15em}
+a:hover{color:var(--nit)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--nit);outline-offset:3px;border-radius:4px}
+.card__wknd{margin:24px auto 0;width:60px}
+
+.langs{margin:24px 0 0;padding:0;list-style:none;display:flex;gap:18px;justify-content:center;font-size:16px}
+
+/* ---------- Sobre (solo decorativo, con JavaScript) ---------- */
+.envelope{display:none}
+.js .envelope{display:block;position:absolute;left:50%;top:clamp(120px,28vh,260px);width:min(520px,92%);aspect-ratio:3/2;
+  transform:translateX(-50%);perspective:1200px;z-index:2}
+.envelope__back,.envelope__pocket,.envelope__flap,.envelope__peek,.envelope__inside{position:absolute;inset:0}
+.envelope__inside{clip-path:inset(-400% 0 0 0 round 0 0 16px 16px)}
+.envelope__back{background:#f3e7cc;border-radius:16px;box-shadow:0 16px 36px rgba(23,43,70,.28)}
+.envelope__peek{inset:8% 7% 10%;background:var(--crema);border:3px solid var(--taronja);border-radius:10px;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:7%;transform:translateY(88%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.envelope__peek img{width:55%}
+.envelope__pocket{background:var(--crema);border-radius:0 0 16px 16px;clip-path:polygon(0 38%,50% 72%,100% 38%,100% 100%,0 100%);
+  box-shadow:inset 0 0 0 1px #e6d9bd}
+.envelope__flap{background:#fbf1dc;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;
+  transition:transform .7s ease-in,z-index 0s .35s;z-index:3;border-radius:16px 16px 0 0}
+.envelope__seal{position:absolute;left:50%;top:58%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:var(--taronja);box-shadow:0 0 0 5px #d96e2a;display:grid;place-items:center;z-index:4;transition:opacity .25s}
+.envelope__seal img{width:58%}
+
+/* Estados */
+.js .card{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.is-open .envelope__seal{opacity:0}
+.is-open .envelope__flap{transform:rotateX(180deg);z-index:0}
+.is-rising .envelope__peek{transform:translateY(-58%)}
+.is-done .envelope{opacity:0;transform:translateX(-50%) translateY(60px) scale(.9);transition:opacity .45s ease,transform .6s ease;pointer-events:none}
+.is-done .card{opacity:1;transform:none;transition-delay:.3s}
+
+@media (prefers-reduced-motion:reduce){
+  .js .envelope{display:none}
+  .js .card{opacity:1;transform:none;transition:none}
+}
