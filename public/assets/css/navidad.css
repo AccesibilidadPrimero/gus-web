@@ -47,10 +47,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--nit);outline-offset
 .env{display:none}
 .js .env{display:block;position:absolute;left:50%;top:var(--et);width:var(--ew);margin-left:calc(var(--ew) / -2);pointer-events:none}
 .js .env-body,.js .env-decor{height:var(--eh);z-index:2}
-.js .env-decor{z-index:3}
+.js .env-decor{z-index:4}
 .js .env-body img,.js .env-decor img{width:100%;height:100%}
 .js .env-body{filter:drop-shadow(0 16px 22px rgba(23,43,70,.28))}
-.js .env-flap{z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
+.js .env-flap{z-index:3;transform-origin:50% 0;transform-style:preserve-3d}
 .env-flap img{width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .env-flap .f-in{position:absolute;inset:0;transform:rotateX(180deg)}
 .js .env-flap.is-back{z-index:0}
