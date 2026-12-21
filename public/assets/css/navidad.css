@@ -7,13 +7,15 @@
   --nit:#172b46;--crema:#fff8e8;--guia:#2457a7;--taronja:#f28c45;--fons:#e9dfcc;
   --display:"Fredoka","Atkinson Hyperlegible Next",system-ui,sans-serif;
   --text:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ew:min(520px,90vw);              /* ancho del sobre */
-  --eh:calc(var(--ew) * 470 / 740);  /* alto del sobre */
-  --et:clamp(200px,30vh,300px);      /* distancia del sobre al borde superior */
+  --vh:100vh;                                      /* alto visible de la pantalla */
+  --ew:min(380px,84vw,calc(var(--vh) * .47));      /* ancho del sobre (vertical, 470 x 740) */
+  --eh:calc(var(--ew) * 740 / 470);                /* alto del sobre */
+  --et:max(16px,calc((var(--vh) - var(--eh)) / 2 - 24px)); /* sobre centrado en la pantalla */
 }
+@supports (height:100svh){:root{--vh:100svh}}     /* en móvil, sin contar la barra del navegador */
 *{box-sizing:border-box}
 html{background:var(--fons)}
-body{margin:0;min-height:100vh;font-family:var(--text);color:var(--nit);background:var(--fons);
+body{margin:0;min-height:100svh;font-family:var(--text);color:var(--nit);background:var(--fons);
   display:flex;flex-direction:column;align-items:center;padding:clamp(16px,4vw,48px) 12px;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 
@@ -41,24 +43,27 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--nit);outline-offset
 .replay{display:none;font-family:var(--display);font-weight:600;font-size:17px;color:var(--crema);background:var(--guia);
   border:0;border-radius:999px;padding:12px 26px;cursor:pointer}
 .replay:hover{background:var(--nit)}
-.langs{margin:0;padding:0;list-style:none;display:flex;gap:18px;justify-content:center;font-size:16px}
+.langs{margin:0;padding:0;list-style:none;display:flex;gap:8px;justify-content:center;font-size:16px}
+.langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px}
 
-/* ---------- Sobre (decorativo, solo con JavaScript y movimiento permitido) ---------- */
+/* ---------- Sobre (decorativo, solo con JavaScript y movimiento permitido) ----------
+   Las proporciones (.3595 punta de la solapa, .2383 ancho del lacre) salen de las capas de sobre-v/ */
 .env{display:none}
 .js .env{display:block;position:absolute;left:50%;top:var(--et);width:var(--ew);margin-left:calc(var(--ew) / -2);pointer-events:none}
-.js .env-body,.js .env-decor{height:var(--eh);z-index:2}
-.js .env-decor{z-index:4}
+/* Orden de capas: solapa abierta 0 · tarjeta 1 · cuerpo 2 · solapa cerrada 3 · detalles 4 · lacre 5 · huellas 6 */
+.js .env-body,.js .env-decor{height:var(--eh)}
 .js .env-body img,.js .env-decor img{width:100%;height:100%}
-.js .env-body{filter:drop-shadow(0 16px 22px rgba(23,43,70,.28))}
+.js .env-body{z-index:2;filter:drop-shadow(0 16px 22px rgba(23,43,70,.28))}
+.js .env-decor{z-index:4}
 .js .env-flap{z-index:3;transform-origin:50% 0;transform-style:preserve-3d}
 .env-flap img{width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .env-flap .f-in{position:absolute;inset:0;transform:rotateX(180deg)}
 .js .env-flap.is-back{z-index:0}
-.js .env-seal{z-index:5;top:calc(var(--et) + var(--eh) * .5 - var(--ew) * 0.0757);width:calc(var(--ew) * 0.1514);margin-left:calc(var(--ew) * -0.0757);aspect-ratio:1}
+.js .env-seal{z-index:5;top:calc(var(--et) + var(--eh) * .3595 - var(--ew) * 0.1191);width:calc(var(--ew) * 0.2383);margin-left:calc(var(--ew) * -0.1191);aspect-ratio:1}
 .env-seal img{position:absolute;inset:0;width:100%}
 .env-seal .s-l{clip-path:polygon(0 0,52% 0,44% 50%,54% 100%,0 100%)}
 .env-seal .s-r{clip-path:polygon(52% 0,100% 0,100% 100%,54% 100%,44% 50%)}
-.js .env-paws{z-index:6;top:calc(var(--et) + var(--eh) * .5);height:0;width:0;margin-left:0}
+.js .env-paws{z-index:6;top:calc(var(--et) + var(--eh) * .3595);height:0;width:0;margin-left:0}
 .env-paws img{position:absolute;width:22px;max-width:none;left:-11px;top:-11px;opacity:0}
 
 .js .card{visibility:hidden}

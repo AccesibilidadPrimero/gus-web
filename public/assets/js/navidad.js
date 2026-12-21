@@ -6,7 +6,8 @@
   if ((mq && mq.matches) || !Element.prototype.animate) return;
   root.classList.add("js");
 
-  var running = [];
+  var running = [], timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function anim(el, frames, opts) {
     var a = el.animate(frames, Object.assign({ fill: "forwards" }, opts));
     running.push(a);
@@ -18,7 +19,8 @@
 
   function play() {
     running.forEach(function (a) { a.cancel(); });
-    running = [];
+    timers.forEach(clearTimeout);
+    running = []; timers = [];
     root.classList.remove("done");
 
     var card = document.querySelector(".card");
@@ -40,7 +42,7 @@
     var s = (e.width * 0.84) / cardW;               // tamaño dentro del sobre
     var dx = (e.left + e.width / 2) - (c.left + c.width / 2);
     var y0 = (e.top + e.height * 0.16) - c.top;     // escondida dentro del sobre
-    var rise = e.height * 0.98;                      // cuánto sube al salir
+    var rise = Math.min(e.height * 0.98, e.top + e.height * 0.16 - 12); // sube sin salirse por arriba
     var y1 = y0 - rise;
     var clip0 = Math.max(0, cardH - (e.height * 0.84) / s);          // recorte por debajo del sobre
     var clip1 = Math.max(0, cardH - (e.height * 0.84 + rise) / s);
@@ -80,7 +82,7 @@
       { transform: "perspective(900px) rotateX(0deg)" },
       { transform: "perspective(900px) rotateX(180deg)" }
     ], { delay: 1000, duration: 750, easing: EASE_IO });
-    setTimeout(function () { flap.classList.add("is-back"); }, 1000 + 375);
+    later(function () { flap.classList.add("is-back"); }, 1000 + 375);
 
     // 3 · La tarjeta sale del sobre
     anim(card, [{ transform: T0, clipPath: C0 }, { transform: T1, clipPath: C1 }], { delay: 1700, duration: 900, easing: EASE_OUT });
@@ -97,19 +99,36 @@
     anim(card, [{ transform: T1, clipPath: CF }, { transform: "translate(0,0) scale(1)", clipPath: CF }], { delay: 3150, duration: 850, easing: EASE_OUT });
 
     // 5 · Empieza la animación de Gus y Ernie
-    setTimeout(function () {
-      if (gif) gif.src = gif.getAttribute("src").split("#")[0] + "#" + Date.now();
+    later(function () {
+      if (gif) {
+        var tag = "#" + Date.now();
+        gif.src = gif.getAttribute("src").split("#")[0] + tag;
+        var pic = gif.parentNode;
+        if (pic && pic.tagName === "PICTURE") pic.querySelectorAll("source").forEach(function (so) {
+          if (so.media.indexOf("reduce") === -1) so.srcset = so.getAttribute("srcset").split("#")[0] + tag;
+        });
+      }
       root.classList.add("done");
     }, 4000);
   }
 
+  // Si algo falla, se quita la animación y la tarjeta se ve tal cual
+  function safePlay() {
+    try { play(); }
+    catch (err) {
+      running.forEach(function (a) { a.cancel(); });
+      timers.forEach(clearTimeout);
+      root.classList.remove("js", "ready", "done");
+    }
+  }
+
   function init() {
     var btn = document.querySelector(".replay");
-    if (btn) btn.addEventListener("click", function () { window.scrollTo(0, 0); play(); });
+    if (btn) btn.addEventListener("click", function () { window.scrollTo(0, 0); safePlay(); });
     // Medir cuando ya están las fuentes, para que la tarjeta tenga su alto real
     var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     var timeout = new Promise(function (r) { setTimeout(r, 1200); });
-    Promise.race([ready, timeout]).then(play);
+    Promise.race([ready, timeout]).then(safePlay, safePlay);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
